@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+
+    <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'adminstyle/assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'adminstyle/assets/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'adminstyle/assets/css/select2.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'adminstyle/assets/css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'adminstyle/assets/css/style.css' %}">
+    <!--[if lt IE 9]>
+		<script src="{% static 'adminstyle/assets/js/html5shiv.min.js' %}"></script>
+		<script src="{% static 'adminstyle/assets/js/respond.min.js' %}"></script>
+	<![endif]-->
+</head>
+
+<body>
+    <div class="main-wrapper">
+         <div class="header">
+			<div class="header-left">
+				<a href="index.html" class="logo">
+					 <span>E M S</span>
+				</a>
+			</div>
+			<a id="toggle_btn" href="javascript:void(0);"><i class="fa fa-bars"></i></a>
+            <a id="mobile_btn" class="mobile_btn float-left" href="#sidebar"><i class="fa fa-bars"></i></a>
+            <ul class="nav user-menu float-right">
+
+                <li class="nav-item dropdown has-arrow">
+					<div >
+						{% if request.session.username %}
+						<p style="color: white; font-size: 25px; margin-right: 40px; margin-top: 10px;">ADMIN : {{request.session.username}}</p>
+						{% endif %}
+					</div>
+
+                </li>
+            </ul>
+            <div class="dropdown mobile-user-menu float-right">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" href="profile.html">My Profile</a>
+                    <a class="dropdown-item" href="edit-profile.html">Edit Profile</a>
+                    <a class="dropdown-item" href="settings.html">Settings</a>
+                    <a class="dropdown-item" href="{% url 'admin_logout' %}">Logout</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul>
+                        <li class="menu-title">Main</li>
+                        <li class="active">
+                            <a class="active" href="{% url 'indexpage' %}"><i class="fa fa-dashboard"></i> <span>HOME</span></a>
+                        </li>
+						<li class="submenu">
+							<a href="#"><i class="fa fa-user"></i> <span> Employees </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="{% url 'employee_page' %}">Employees List</a></li>
+<!--								<li><a href="{% url 'employee_leave_page' %}">Leaves</a></li>-->
+<!--								<li><a href="{% url 'attendence_page' %}">Attendance</a></li>-->
+							</ul>
+						</li>
+
+ <li class="submenu">
+    <a href="#"><i class="fa fa-book"></i> <span> Departments </span> <span class="menu-arrow"></span></a>
+    <ul>
+        <li>
+            <a href="{% url 'employee_department_page' %}">
+                <i class="fa fa-hospital-o"></i> <span>Departments</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'display_department' %}">
+                <i class="fa fa-hospital-o"></i> <span>About Department</span>
+            </a>
+        </li>
+        <li class="submenu">
+            <a href="#"><i class="fa fa-hospital-o"></i> <span>Departments</span> <span class="menu-arrow"></span></a>
+            <ul>
+                {% for d in dept %}
+                <li>
+                    <a href="{% url 'filtered_department_page' d.department_name %}" class="dropdown-item fw-light">
+                        {{ d.department_name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+    </ul>
+</li>
+
+
+						<li class="submenu">
+							<a href="#"><i class="fa fa-book"></i> <span> Payroll </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="{% url 'employee_salary_page' %}">Add  Employee Salary </a></li>
+
+								<li><a href="{% url 'employee_payslip_lists' %}"> Salary list </a></li>
+							</ul>
+						</li>
+
+                          <li>
+                            <a href="{% url 'display_enquiry' %}"><i class="fa fa-hospital-o"></i> <span>Enqueries</span></a>
+                        </li>
+                          <li class="submenu">
+							<a href="#"><i class="fa fa-book"></i> <span> Notifications </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="{% url 'notificationpage' %}">Add  Notifications </a></li>
+
+								<li><a href="{% url 'admin_notifications' %}">Display notifications</a></li>
+							</ul>
+						</li>
+
+<!--                        <li>-->
+<!--                            <a href="chat.html"><i class="fa fa-comments"></i> <span>Chat</span> <span class="badge badge-pill bg-primary float-right">5</span></a>-->
+<!--                        </li>-->
+						<li>
+                            <a href="{% url 'admin_logout' %}"><i class="fa fa-hospital-o"></i> <span>Logout</span></a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="page-wrapper">
+
+            <div class="content" style="width:900px; margin-left:250px; margin-top:50px;" >
+
+
+                <center>
+                    <form method="POST" action="{% url 'edit_allowance_page' allowance.id %}">
+    {% csrf_token %}
+                    <div class="card-box">
+                        <div class="row">
+                    <div class="col-sm-12">
+                        <h4 class="page-title">Edit Allowance for {{ employee.employee_name }}</h4>
+                    </div>
+                </div>
+                        <h3 class="card-title"></h3>
+                        <div class="col-md-12">
+                                <div class="form-group form-focus">
+                                    <label class="focus-label  ">Allowance name</label>
+                                    <input type="text" class="form-control floating"  name="allowance_name" value="{{ allowance.allowance_name }}" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group form-focus">
+                                     <label class="focus-label">Amount</label>
+                                    <input type="number" class="form-control floating"  name="amount" value="{{ allowance.amount }}" required>
+                                </div>
+                            </div>
+
+                  <div class="text-center m-t-20">
+                        <button class="btn btn-primary submit-btn" type="submit">Save</button>
+                    </div>
+                    </div>
+                </form></center>
+
+            </div></div>
+            <div class="notification-box">
+                <div class="msg-sidebar notifications msg-noti">
+                    <div class="topnav-dropdown-header">
+                        <span>Messages</span>
+                    </div>
+                    <div class="drop-scroll msg-list-scroll" id="msg_list">
+                        <ul class="list-box">
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">R</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Richard Miles </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item new-message">
+                                        <div class="list-left">
+                                            <span class="avatar">J</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">John Doe</span>
+                                            <span class="message-time">1 Aug</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">T</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Tarah Shropshire </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">M</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Mike Litorus</span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">C</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Catherine Manseau </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">D</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Domenic Houston </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">B</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Buster Wigton </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">R</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Rolland Webber </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">C</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author"> Claire Mapes </span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">M</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Melita Faucher</span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">J</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Jeffery Lalor</span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">L</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Loren Gatlin</span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="chat.html">
+                                    <div class="list-item">
+                                        <div class="list-left">
+                                            <span class="avatar">T</span>
+                                        </div>
+                                        <div class="list-body">
+                                            <span class="message-author">Tarah Shropshire</span>
+                                            <span class="message-time">12:28 AM</span>
+                                            <div class="clearfix"></div>
+                                            <span class="message-content">Lorem ipsum dolor sit amet, consectetur adipiscing</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="topnav-dropdown-footer">
+                        <a href="chat.html">See all messages</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="{% static 'adminstyle/assets/js/jquery-3.2.1.min.js' %}"></script>
+	<script src="{% static 'adminstyle/assets/js/popper.min.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/jquery.slimscroll.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/select2.min.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/moment.min.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/bootstrap-datetimepicker.min.js' %}"></script>
+    <script src="{% static 'adminstyle/assets/js/app.js' %}"></script>
+</body>
+
+</html>

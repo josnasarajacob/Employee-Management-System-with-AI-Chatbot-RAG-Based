@@ -1,0 +1,6 @@
+Leave Policy:
+
+- Employees are entitled to 12 paid leaves per year.
+- Casual leave requires prior approval.
+- Sick leave requires a medical certificate if more than 2 days.
+- Leave must be applied through the employee dashboard.

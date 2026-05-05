@@ -1,0 +1,5 @@
+Attendance Policy:
+
+- Employees must log in daily.
+- Late login beyond 15 minutes may be marked.
+- Repeated late attendance may lead to action.

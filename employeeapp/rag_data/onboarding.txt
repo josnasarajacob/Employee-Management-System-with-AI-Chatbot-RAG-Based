@@ -1,0 +1,5 @@
+Onboarding:
+
+- New employees receive login credentials from HR.
+- Profile must be updated after first login.
+- Company policies must be reviewed during onboarding.
